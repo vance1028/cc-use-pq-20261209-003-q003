@@ -22,6 +22,15 @@ node bin/projection.js analyze --capture work/matinee.lux --symbols fixtures/sym
 node bin/projection.js ingest --archive work/archive --capture work/matinee.lux --symbols fixtures/symbols.json --schedule fixtures/schedule.json
 ```
 
+校时证据场景（同一设备相邻两场、截止点与分界点贴近）可由生成器落盘后回放：
+
+```sh
+node tools/clock-evidence-demo.js work/clock-evidence-demo
+node bin/projection.js analyze --capture work/clock-evidence-demo/boundary.lux \
+  --symbols work/clock-evidence-demo/symbols.json --schedule work/clock-evidence-demo/schedule.json \
+  --clock-evidence work/clock-evidence-demo/evidence-coarse.json
+```
+
 样本计划、设备及符号均为合成数据。训练控制器在运行时写出实际记录。可选场景为中断、正常播映或采集受损，三者分别使用 `incident`、`clear`、`incomplete`。采集写入使用独占路径，每次应提供一个新文件名。
 
 `ingest` 返回档案凭据的 `id`。将该 ID 传给 `inspect` 可查看已保存报告，传给 `replay` 可复验原始字节并重新计算。使用 `investigate` 时另提供场次 ID，结果包含里程碑、信号中断和支持该结论的采集帧。`frames` 以一组十进制字节偏移读取本地采集。`compare` 按先后读取同一档案库的两份凭据，对照内容完全相同的计划和符号依据。证据不完整可能改变结论时，复比保持未定。
@@ -57,6 +66,52 @@ node bin/projection.js ingest --archive work/archive --capture work/matinee.lux 
 
 同一可确认运行区间内的相邻时钟锚点，只有在实际速率与设备毫秒计数速率偏差不超过 2% 时，才用于还原中间的时间。唯一无冲突的精确锚点也可直接定位样本。时钟回拨、相互冲突的副本及记录缺口会缩小可还原范围。报告给出采样、启动、映射与时钟证词的字节偏移。
 
+## 校时证据（值守终端）
+
+驻场人员有时只能用值守终端为控制器补写校时。终端可提交一份 version 1 的校时证据文档（JSON，≤2 MiB），说明它在某个设备计数器位置读到的墙钟时间与最大误差：
+
+```json
+{
+  "version": 1,
+  "anchors": [
+    {
+      "id": "terminal-001",
+      "device": 2,
+      "offset": 280,
+      "readMs": 1795000000040,
+      "errorMs": 5
+    }
+  ]
+}
+```
+
+每个锚点必须给出 `device`、一个位置定位符（`offset` 采集帧字节偏移；或 `seq` 设备内序号；或 `tick` 原始 32 位计数；或 `elapsed` 运行内坐标，可选 `epoch`/`run` 限定），以及 `readMs`（读到的 Unix 毫秒）和非负整数 `errorMs`（最大绝对误差，包含边界；`0` 即精确锚点）。定位到 type-2 时钟帧时，若该帧记录的就是终端写入的读数，该锚点按证据区间降级为不确定；指向其他记录（如启动帧、心跳或采样）时作为新增区间锚点。解析器同时接受 `evidence/readings/entries`、`observedMs/wallMs/timeMs`、`maxErrorMs/uncertaintyMs` 等别名。
+
+`analyze` 与 `ingest` 接受可选的 `--clock-evidence <file>`（也接受 `--evidence`、`--clockEvidence`、`--time-evidence`、`--clock-correction` 等别名）。不提供证据时，所有结论与报告字节仍严格沿用上面的精确锚点契约。
+
+### 相容解释与三态结论
+
+证据不是把每个样本各自放宽成 `wallMs ± errorMs`。同一运行中的全部锚点与信号共享同一组时间变量：求解器在锚点链上施加区间域与 2% 速率差值约束（与 `calibrateRun` 同一判据），经前后向区间传播得到每个信号的可行整数时间区间 `range {loMs, hiMs}`，并保证同一运行内两个信号的不确定性相关。
+
+对每个信号，报告在 `screening.timing.signals[].outcomes` 中给出它对设备各场的归属：
+
+- `necessary: true`：整个可行区间都落在该场半开窗口 `[opensMs, closesMs)` 内；画面/辅助声道还要求截止判定 `onTimeNecessary` 或 `lateNecessary`。
+- `feasible: true, necessary: false`：存在相容解释把它放进该场（或在截止点两侧改变准时结论），但并非必然。
+- 约束网络无解时为 `contradictory`（`clock-evidence-conflict`），表示校时证据与采集记录相互矛盾。
+
+场次级 `screening.timing.resolution` 取 `unique`（本场已选标记在所有解释中归属与准时性一致）、`ambiguous`（已选标记仍有不同解释，或缺失角色存在可行候选）、`contradictory` 或 `exact`（未受证据影响）。规则：
+
+- 已被所有相容解释证明的晚到（区间下界仍晚于截止）保留 `late` 与 `delayMs`，并附 `delayRangeMs`；已被精确证据与完整覆盖证明的缺失保留 `missing`。
+- 仍有多种解释的信号会被降级为 `undetermined`，不能在相邻两场分别充当肯定凭证；它也会阻止对应角色的缺失断言。
+- 相邻且首尾相接的窗口（`prev.closesMs === next.opensMs`）在 `clockEvidence.boundaries` 与每场的 `timing.boundaries` 中给出边界三态：`both-possible`（两侧都存在可行解释）、`unique`（联合约束后只剩一种解释，例如同一运行中另一份已明确归属的精确时钟证词收窄了共享约束）、`contradictory`。
+- 推理按设备隔离：一台设备的歧义或矛盾不会改变另一台设备已证实的场次结果。
+
+新送来的更精确锚点（更小 `errorMs` 或新增精确锚点）产生新的证据字节与新的档案凭据；对两份凭据执行 `compare` 会在每个场次的 `timing` 段给出 `ambiguous → unique` 之类的转换，并在 `clockEvidence` 段核对两份证据摘要。旧报告在复比中仍按既有规则处理：任一侧关键结论未定时，场次比较状态保持 `inconclusive`，但时间转换单独可见。
+
+### 可重放依据
+
+带证据受理的档案凭据在原有四个对象之外增加可选的第五个对象角色 `clockEvidence`（同样按 SHA-256 内容寻址、仅在对象落盘后提交凭据）。`replay` 会从档案重读证据字节并重新求解、逐字节核对报告；`investigate` 的 `evidence` 引用包含校时锚点对应的物理帧，用途标记为 `clock-evidence`，并像其他证词一样按字节偏移回查 CRC 有效帧。`triage` 额外产出 `clock-attribution-ambiguous`、`clock-attribution-determined`、`clock-evidence-conflict`、`adjacent-window-both-possible/unique/contradiction` 检查。
+
 ## 场次判断
 
 版本 1 场次表包含场次 ID、放映地点、设备、绝对时间窗、画面截止时间和辅助声道截止时间。相同设备的场次窗口互不重叠，包含开场毫秒，不含闭场毫秒。恰在截止毫秒到达视为准时。窗口中首个可确认的开映请求启动本场流程。画面、辅助声道和结束信号归属于开映请求所在的连续运行。
@@ -65,6 +120,6 @@ node bin/projection.js ingest --archive work/archive --capture work/matinee.lux 
 
 ## 档案契约
 
-档案分别按 SHA-256 保存各原始文件及可重复计算的报告。凭据指定四个对象和分析版本。重复受理相同的字节返回同一凭据 ID。只有引用对象落盘后才提交凭据。失败受理可能留下未被引用的对象，写入尚未完成的暂存件无法作为凭据读取。使用支持硬链接的本地文件系统。
+档案分别按 SHA-256 保存各原始文件及可重复计算的报告。凭据指定分析版本 `projection-evidence/v1` 与必备的四个对象（`capture`、`symbols`、`schedule`、`report`）；受理校时证据时追加可选对象 `clockEvidence`。重复受理相同的捕获、符号、计划与证据字节返回同一凭据 ID。只有引用对象落盘后才提交凭据。失败受理可能留下未被引用的对象，写入尚未完成的暂存件无法作为凭据读取。使用支持硬链接的本地文件系统。
 
 `inspect` 校验凭据和已保存的报告。`replay` 还会逐一校验输入对象的摘要与长度，并核对重新计算的报告字节。用档案检查事后变化时，应独立保留凭据 ID。

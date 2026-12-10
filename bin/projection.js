@@ -8,18 +8,32 @@ import { readSelectedFrames } from '../capture/describe.js';
 
 const usage = `projection <operation> [options]
   capture --out <file> [--profile incident|clear|incomplete]
-  analyze --capture <file> --symbols <file> --schedule <file>
-  ingest  --archive <directory> --capture <file> --symbols <file> --schedule <file>
+  analyze --capture <file> --symbols <file> --schedule <file> [--clock-evidence <file>]
+  ingest  --archive <directory> --capture <file> --symbols <file> --schedule <file> [--clock-evidence <file>]
   inspect --archive <directory> --id <receipt>
   replay  --archive <directory> --id <receipt>
   investigate --archive <directory> --id <receipt> --screening <screening>
   compare --archive <directory> --before <receipt> --after <receipt>
   frames --capture <file> --offsets <comma-separated byte offsets>`;
 
+const EVIDENCE_OPTION_ALIASES = [
+  'clock-evidence', 'clockEvidence', 'time-evidence', 'clock-correction',
+  'clockCorrection', 'correction', 'clock-anchor', 'time-anchor', 'evidence'
+];
+const EVIDENCE_VALUE_KEYS = EVIDENCE_OPTION_ALIASES;
+
+function normalizeEvidenceOption(values) {
+  if (!values['clock-evidence']) {
+    const found = EVIDENCE_VALUE_KEYS.find(key => key !== 'clock-evidence' && values[key]);
+    if (found) values['clock-evidence'] = values[found];
+  }
+  return values;
+}
+
 const commands = {
   capture: { required: ['out'], optional: ['profile'] },
-  analyze: { required: ['capture', 'symbols', 'schedule'], optional: [] },
-  ingest: { required: ['archive', 'capture', 'symbols', 'schedule'], optional: [] },
+  analyze: { required: ['capture', 'symbols', 'schedule'], optional: EVIDENCE_OPTION_ALIASES },
+  ingest: { required: ['archive', 'capture', 'symbols', 'schedule'], optional: EVIDENCE_OPTION_ALIASES },
   inspect: { required: ['archive', 'id'], optional: [] },
   replay: { required: ['archive', 'id'], optional: [] },
   investigate: { required: ['archive', 'id', 'screening'], optional: [] },
@@ -45,6 +59,7 @@ function options(command, args) {
 }
 
 async function execute(command, values) {
+  if (command === 'analyze' || command === 'ingest') normalizeEvidenceOption(values);
   switch (command) {
     case 'capture':
       await writeTrainingCapture(values.out, values.profile);

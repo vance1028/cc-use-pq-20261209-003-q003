@@ -35,9 +35,9 @@ export class CoverageIndex {
     }
   }
 
-  inspect(slot) {
+  inspect(slot, plan = null) {
     const records = this.#devices.get(slot.device);
-    if (!records) return { distinctRuns: 0, spans: [], complete: false };
+    if (!records) return { distinctRuns: 0, spans: [], complete: false, certainComplete: false };
     const { spans, maxEnd } = records;
     const intersecting = [];
     for (let i = lowerBound(spans, slot.closesMs) - 1; i >= 0 && maxEnd[i] > slot.opensMs; i--) {
@@ -47,6 +47,21 @@ export class CoverageIndex {
     const distinctRuns = new Set(intersecting.map(lane)).size;
     const complete = distinctRuns === 1 && intersecting.some(span =>
       span.startMs <= slot.opensMs && span.endMs >= slot.closesMs);
-    return { distinctRuns, spans: intersecting, complete };
+    // 校时证据下，覆盖必须在所有相容解释中成立：起点的最晚可能时间仍不晚于
+    // 开场，终点的最早可能时间仍不早于闭场。无不确定性端点按精确锚点处理。
+    let certainComplete = complete;
+    if (complete && plan) {
+      certainComplete = intersecting.every(span => {
+        const startRange = plan.byOffset?.get(span.startOffset);
+        const endRange = plan.byOffset?.get(span.endOffset);
+        const startHi = startRange?.status === 'ok' && startRange.hiMs != null
+          ? startRange.hiMs : span.startMs;
+        const endLo = endRange?.status === 'ok' && endRange.loMs != null
+          ? endRange.loMs : span.endMs;
+        if (startRange?.status === 'contradictory' || endRange?.status === 'contradictory') return false;
+        return startHi <= slot.opensMs && endLo >= slot.closesMs;
+      });
+    }
+    return { distinctRuns, spans: intersecting, complete, certainComplete };
   }
 }

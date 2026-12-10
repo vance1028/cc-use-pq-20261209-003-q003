@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "anchors": [
+    {
+      "id": "terminal-conflict-003",
+      "device": 9,
+      "offset": 280,
+      "readMs": 1800000002050,
+      "errorMs": 2
+    }
+  ]
+}

@@ -1,0 +1,806 @@
+{
+  "id": "415612f67d87118a5cc6996e5a55a7349fd3aa9f9117bb809b6a3aa5a67c5823",
+  "screening": "boundary-matinee",
+  "device": 9,
+  "disposition": "insufficient",
+  "window": {
+    "opensMs": 1800000001000,
+    "closesMs": 1800000002000
+  },
+  "coverage": [
+    {
+      "epoch": 1,
+      "run": 0,
+      "bootOffset": 0,
+      "startMs": 1800000001000,
+      "endMs": 1800000002000
+    }
+  ],
+  "coverageCertain": false,
+  "timing": {
+    "mode": "uncertain-evidence",
+    "resolution": "contradictory",
+    "status": "contradictory",
+    "classification": "contradictory",
+    "certainty": "contradictory",
+    "signals": [
+      {
+        "offset": 120,
+        "seq": 3,
+        "device": 9,
+        "cue": "request",
+        "lane": "0/0",
+        "runKey": "9/1/0",
+        "range": null,
+        "timingStatus": "contradictory",
+        "resolution": "contradictory",
+        "outcomes": [],
+        "basisOffsets": [],
+        "clockOffsets": [
+          40,
+          280
+        ]
+      },
+      {
+        "offset": 160,
+        "seq": 4,
+        "device": 9,
+        "cue": "picture",
+        "lane": "0/0",
+        "runKey": "9/1/0",
+        "range": null,
+        "timingStatus": "contradictory",
+        "resolution": "contradictory",
+        "outcomes": [],
+        "basisOffsets": [],
+        "clockOffsets": [
+          40,
+          280
+        ]
+      },
+      {
+        "offset": 200,
+        "seq": 5,
+        "device": 9,
+        "cue": "assist",
+        "lane": "0/0",
+        "runKey": "9/1/0",
+        "range": null,
+        "timingStatus": "contradictory",
+        "resolution": "contradictory",
+        "outcomes": [],
+        "basisOffsets": [],
+        "clockOffsets": [
+          40,
+          280
+        ]
+      },
+      {
+        "offset": 240,
+        "seq": 6,
+        "device": 9,
+        "cue": "stop",
+        "lane": "0/0",
+        "runKey": "9/1/0",
+        "range": null,
+        "timingStatus": "contradictory",
+        "resolution": "contradictory",
+        "outcomes": [],
+        "basisOffsets": [],
+        "clockOffsets": [
+          40,
+          280
+        ]
+      }
+    ],
+    "selected": {
+      "request": {
+        "offset": 120,
+        "seq": 3,
+        "device": 9,
+        "cue": "request",
+        "lane": "0/0",
+        "runKey": "9/1/0",
+        "range": null,
+        "timingStatus": "contradictory",
+        "resolution": "contradictory",
+        "outcomes": [],
+        "basisOffsets": [],
+        "clockOffsets": [
+          40,
+          280
+        ]
+      },
+      "picture": {
+        "offset": 160,
+        "seq": 4,
+        "device": 9,
+        "cue": "picture",
+        "lane": "0/0",
+        "runKey": "9/1/0",
+        "range": null,
+        "timingStatus": "contradictory",
+        "resolution": "contradictory",
+        "outcomes": [],
+        "basisOffsets": [],
+        "clockOffsets": [
+          40,
+          280
+        ]
+      },
+      "assist": {
+        "offset": 200,
+        "seq": 5,
+        "device": 9,
+        "cue": "assist",
+        "lane": "0/0",
+        "runKey": "9/1/0",
+        "range": null,
+        "timingStatus": "contradictory",
+        "resolution": "contradictory",
+        "outcomes": [],
+        "basisOffsets": [],
+        "clockOffsets": [
+          40,
+          280
+        ]
+      },
+      "stop": {
+        "offset": 240,
+        "seq": 6,
+        "device": 9,
+        "cue": "stop",
+        "lane": "0/0",
+        "runKey": "9/1/0",
+        "range": null,
+        "timingStatus": "contradictory",
+        "resolution": "contradictory",
+        "outcomes": [],
+        "basisOffsets": [],
+        "clockOffsets": [
+          40,
+          280
+        ]
+      }
+    },
+    "missingCandidates": {
+      "request": [],
+      "picture": [],
+      "assist": [],
+      "stop": []
+    },
+    "boundaries": [
+      {
+        "device": 9,
+        "boundaryMs": 1800000002000,
+        "previousScreening": "boundary-matinee",
+        "nextScreening": "boundary-evening",
+        "resolution": "contradictory",
+        "status": "contradictory",
+        "state": "contradictory",
+        "bothPossible": false,
+        "unique": false,
+        "contradictory": true,
+        "signals": [
+          {
+            "offset": 120,
+            "cue": "request",
+            "range": null,
+            "resolution": "contradictory",
+            "sides": {
+              "boundary-matinee": {
+                "feasible": false,
+                "necessary": false,
+                "punctuality": null
+              },
+              "boundary-evening": {
+                "feasible": false,
+                "necessary": false,
+                "punctuality": null
+              }
+            },
+            "outcomes": []
+          },
+          {
+            "offset": 160,
+            "cue": "picture",
+            "range": null,
+            "resolution": "contradictory",
+            "sides": {
+              "boundary-matinee": {
+                "feasible": false,
+                "necessary": false,
+                "punctuality": null
+              },
+              "boundary-evening": {
+                "feasible": false,
+                "necessary": false,
+                "punctuality": null
+              }
+            },
+            "outcomes": []
+          },
+          {
+            "offset": 200,
+            "cue": "assist",
+            "range": null,
+            "resolution": "contradictory",
+            "sides": {
+              "boundary-matinee": {
+                "feasible": false,
+                "necessary": false,
+                "punctuality": null
+              },
+              "boundary-evening": {
+                "feasible": false,
+                "necessary": false,
+                "punctuality": null
+              }
+            },
+            "outcomes": []
+          },
+          {
+            "offset": 240,
+            "cue": "stop",
+            "range": null,
+            "resolution": "contradictory",
+            "sides": {
+              "boundary-matinee": {
+                "feasible": false,
+                "necessary": false,
+                "punctuality": null
+              },
+              "boundary-evening": {
+                "feasible": false,
+                "necessary": false,
+                "punctuality": null
+              }
+            },
+            "outcomes": []
+          },
+          {
+            "offset": 320,
+            "cue": "request",
+            "range": null,
+            "resolution": "contradictory",
+            "sides": {
+              "boundary-matinee": {
+                "feasible": false,
+                "necessary": false,
+                "punctuality": null
+              },
+              "boundary-evening": {
+                "feasible": false,
+                "necessary": false,
+                "punctuality": null
+              }
+            },
+            "outcomes": []
+          },
+          {
+            "offset": 360,
+            "cue": "picture",
+            "range": null,
+            "resolution": "contradictory",
+            "sides": {
+              "boundary-matinee": {
+                "feasible": false,
+                "necessary": false,
+                "punctuality": null
+              },
+              "boundary-evening": {
+                "feasible": false,
+                "necessary": false,
+                "punctuality": null
+              }
+            },
+            "outcomes": []
+          },
+          {
+            "offset": 400,
+            "cue": "assist",
+            "range": null,
+            "resolution": "contradictory",
+            "sides": {
+              "boundary-matinee": {
+                "feasible": false,
+                "necessary": false,
+                "punctuality": null
+              },
+              "boundary-evening": {
+                "feasible": false,
+                "necessary": false,
+                "punctuality": null
+              }
+            },
+            "outcomes": []
+          },
+          {
+            "offset": 440,
+            "cue": "stop",
+            "range": null,
+            "resolution": "contradictory",
+            "sides": {
+              "boundary-matinee": {
+                "feasible": false,
+                "necessary": false,
+                "punctuality": null
+              },
+              "boundary-evening": {
+                "feasible": false,
+                "necessary": false,
+                "punctuality": null
+              }
+            },
+            "outcomes": []
+          }
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "code": "clock-evidence-conflict",
+        "offset": 120,
+        "seq": 3,
+        "cue": "request",
+        "runKey": "9/1/0"
+      },
+      {
+        "code": "clock-evidence-conflict",
+        "offset": 160,
+        "seq": 4,
+        "cue": "picture",
+        "runKey": "9/1/0"
+      },
+      {
+        "code": "clock-evidence-conflict",
+        "offset": 200,
+        "seq": 5,
+        "cue": "assist",
+        "runKey": "9/1/0"
+      },
+      {
+        "code": "clock-evidence-conflict",
+        "offset": 240,
+        "seq": 6,
+        "cue": "stop",
+        "runKey": "9/1/0"
+      },
+      {
+        "code": "clock-evidence-conflict",
+        "offset": 320,
+        "seq": 8,
+        "cue": "request",
+        "runKey": "9/1/0"
+      },
+      {
+        "code": "clock-evidence-conflict",
+        "offset": 360,
+        "seq": 9,
+        "cue": "picture",
+        "runKey": "9/1/0"
+      },
+      {
+        "code": "clock-evidence-conflict",
+        "offset": 400,
+        "seq": 10,
+        "cue": "assist",
+        "runKey": "9/1/0"
+      },
+      {
+        "code": "clock-evidence-conflict",
+        "offset": 440,
+        "seq": 11,
+        "cue": "stop",
+        "runKey": "9/1/0"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "kind": "milestone-unconfirmed",
+      "subject": "request",
+      "detail": {
+        "window": {
+          "opensMs": 1800000001000,
+          "closesMs": 1800000002000
+        }
+      },
+      "offsets": []
+    },
+    {
+      "kind": "milestone-unconfirmed",
+      "subject": "picture",
+      "detail": {
+        "window": {
+          "opensMs": 1800000001000,
+          "closesMs": 1800000002000
+        }
+      },
+      "offsets": []
+    },
+    {
+      "kind": "milestone-unconfirmed",
+      "subject": "assist",
+      "detail": {
+        "window": {
+          "opensMs": 1800000001000,
+          "closesMs": 1800000002000
+        }
+      },
+      "offsets": []
+    },
+    {
+      "kind": "milestone-unconfirmed",
+      "subject": "stop",
+      "detail": {
+        "window": {
+          "opensMs": 1800000001000,
+          "closesMs": 1800000002000
+        }
+      },
+      "offsets": []
+    },
+    {
+      "kind": "clock-evidence-conflict",
+      "subject": "capture",
+      "detail": {
+        "resolution": "contradictory",
+        "conflicts": [
+          {
+            "code": "clock-evidence-conflict",
+            "offset": 120,
+            "seq": 3,
+            "cue": "request",
+            "runKey": "9/1/0"
+          },
+          {
+            "code": "clock-evidence-conflict",
+            "offset": 160,
+            "seq": 4,
+            "cue": "picture",
+            "runKey": "9/1/0"
+          },
+          {
+            "code": "clock-evidence-conflict",
+            "offset": 200,
+            "seq": 5,
+            "cue": "assist",
+            "runKey": "9/1/0"
+          },
+          {
+            "code": "clock-evidence-conflict",
+            "offset": 240,
+            "seq": 6,
+            "cue": "stop",
+            "runKey": "9/1/0"
+          },
+          {
+            "code": "clock-evidence-conflict",
+            "offset": 320,
+            "seq": 8,
+            "cue": "request",
+            "runKey": "9/1/0"
+          },
+          {
+            "code": "clock-evidence-conflict",
+            "offset": 360,
+            "seq": 9,
+            "cue": "picture",
+            "runKey": "9/1/0"
+          },
+          {
+            "code": "clock-evidence-conflict",
+            "offset": 400,
+            "seq": 10,
+            "cue": "assist",
+            "runKey": "9/1/0"
+          },
+          {
+            "code": "clock-evidence-conflict",
+            "offset": 440,
+            "seq": 11,
+            "cue": "stop",
+            "runKey": "9/1/0"
+          }
+        ]
+      },
+      "offsets": [
+        120,
+        160,
+        200,
+        240,
+        320,
+        360,
+        400,
+        440
+      ]
+    },
+    {
+      "kind": "adjacent-window-contradiction",
+      "subject": "capture",
+      "detail": {
+        "boundaryMs": 1800000002000,
+        "previous": "boundary-matinee",
+        "next": "boundary-evening"
+      },
+      "offsets": [
+        120,
+        160,
+        200,
+        240,
+        320,
+        360,
+        400,
+        440
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "clock-evidence-conflict",
+      "device": 9,
+      "runKey": "9/1/0",
+      "offsets": [
+        40,
+        280,
+        480
+      ],
+      "coords": [
+        0,
+        1000,
+        2000
+      ],
+      "detail": "terminal clock evidence is incompatible with the captured clock constraints"
+    }
+  ],
+  "evidence": [
+    {
+      "offset": 0,
+      "purposes": [
+        "boot"
+      ],
+      "fields": {
+        "kind": "boot",
+        "device": 9,
+        "epoch": 1
+      }
+    },
+    {
+      "offset": 40,
+      "purposes": [
+        "cue-clock",
+        "coverage-start"
+      ],
+      "fields": {
+        "kind": "clock",
+        "device": 9
+      }
+    },
+    {
+      "offset": 80,
+      "purposes": [
+        "mapping"
+      ],
+      "fields": {
+        "kind": "load",
+        "device": 9
+      }
+    },
+    {
+      "offset": 120,
+      "purposes": [
+        "request"
+      ],
+      "fields": {
+        "kind": "sample",
+        "device": 9,
+        "seq": 3,
+        "pc": 1052672
+      }
+    },
+    {
+      "offset": 160,
+      "purposes": [
+        "picture"
+      ],
+      "fields": {
+        "kind": "sample",
+        "device": 9,
+        "seq": 4,
+        "pc": 1052676
+      }
+    },
+    {
+      "offset": 200,
+      "purposes": [
+        "assist"
+      ],
+      "fields": {
+        "kind": "sample",
+        "device": 9,
+        "seq": 5,
+        "pc": 1052680
+      }
+    },
+    {
+      "offset": 240,
+      "purposes": [
+        "stop"
+      ],
+      "fields": {
+        "kind": "sample",
+        "device": 9,
+        "seq": 6,
+        "pc": 1052684
+      }
+    },
+    {
+      "offset": 280,
+      "purposes": [
+        "cue-clock",
+        "clock-evidence"
+      ],
+      "fields": {
+        "kind": "clock",
+        "device": 9
+      }
+    },
+    {
+      "offset": 480,
+      "purposes": [
+        "coverage-end"
+      ],
+      "fields": {
+        "kind": "clock",
+        "device": 9
+      }
+    }
+  ],
+  "frames": [
+    {
+      "offset": 0,
+      "status": "verified-frame",
+      "hex": "4c55583101010000000000000900000000000000010000000000000000000000000000001b8e6934",
+      "record": {
+        "kind": "boot",
+        "seq": 0,
+        "device": 9,
+        "tick": 0,
+        "epoch": 1
+      },
+      "purposes": [
+        "boot"
+      ]
+    },
+    {
+      "offset": 40,
+      "status": "verified-frame",
+      "hex": "4c55583101020000010000000900000000000000e8535c18a30100000000000000000000bc3ccb2c",
+      "record": {
+        "kind": "clock",
+        "seq": 1,
+        "device": 9,
+        "tick": 0,
+        "wallMs": 1800000001000
+      },
+      "purposes": [
+        "cue-clock",
+        "coverage-start"
+      ]
+    },
+    {
+      "offset": 80,
+      "status": "verified-frame",
+      "hex": "4c55583101030000020000000900000000000000090000000010100000010000010000003e134dce",
+      "record": {
+        "kind": "load",
+        "seq": 2,
+        "device": 9,
+        "tick": 0,
+        "image": 9,
+        "base": 1052672,
+        "span": 256,
+        "generation": 1
+      },
+      "purposes": [
+        "mapping"
+      ]
+    },
+    {
+      "offset": 120,
+      "status": "verified-frame",
+      "hex": "4c5558310105000003000000090000001400000000101000000000000000000000000000b658bb2f",
+      "record": {
+        "kind": "sample",
+        "seq": 3,
+        "device": 9,
+        "tick": 20,
+        "pc": 1052672,
+        "value": 0
+      },
+      "purposes": [
+        "request"
+      ]
+    },
+    {
+      "offset": 160,
+      "status": "verified-frame",
+      "hex": "4c5558310105000004000000090000003c00000004101000000000000000000000000000db61a478",
+      "record": {
+        "kind": "sample",
+        "seq": 4,
+        "device": 9,
+        "tick": 60,
+        "pc": 1052676,
+        "value": 0
+      },
+      "purposes": [
+        "picture"
+      ]
+    },
+    {
+      "offset": 200,
+      "status": "verified-frame",
+      "hex": "4c555831010500000500000009000000e30300000810100000000000000000000000000099f235bf",
+      "record": {
+        "kind": "sample",
+        "seq": 5,
+        "device": 9,
+        "tick": 995,
+        "pc": 1052680,
+        "value": 0
+      },
+      "purposes": [
+        "assist"
+      ]
+    },
+    {
+      "offset": 240,
+      "status": "verified-frame",
+      "hex": "4c555831010500000600000009000000e60300000c10100000000000000000000000000026695042",
+      "record": {
+        "kind": "sample",
+        "seq": 6,
+        "device": 9,
+        "tick": 998,
+        "pc": 1052684,
+        "value": 0
+      },
+      "purposes": [
+        "stop"
+      ]
+    },
+    {
+      "offset": 280,
+      "status": "verified-frame",
+      "hex": "4c555831010200000700000009000000e8030000d0575c18a30100000000000000000000176d785b",
+      "record": {
+        "kind": "clock",
+        "seq": 7,
+        "device": 9,
+        "tick": 1000,
+        "wallMs": 1800000002000
+      },
+      "purposes": [
+        "cue-clock",
+        "clock-evidence"
+      ]
+    },
+    {
+      "offset": 480,
+      "status": "verified-frame",
+      "hex": "4c555831010200000c00000009000000d0070000b85b5c18a301000000000000000000008a1927d5",
+      "record": {
+        "kind": "clock",
+        "seq": 12,
+        "device": 9,
+        "tick": 2000,
+        "wallMs": 1800000003000
+      },
+      "purposes": [
+        "coverage-end"
+      ]
+    }
+  ]
+}

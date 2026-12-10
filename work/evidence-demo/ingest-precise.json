@@ -1,0 +1,34 @@
+{
+  "id": "28208b67195e47d462092f809706cb0d68564137f7453f37053be08c582f8a36",
+  "receipt": {
+    "version": 1,
+    "analysis": "projection-evidence/v1",
+    "objects": {
+      "capture": {
+        "sha256": "752df0649d76e0fa4eacffb5dfbdbf40b4a9848a7589d666fba94c5d67ea6a49",
+        "bytes": 560
+      },
+      "symbols": {
+        "sha256": "5a33b42adeda20af6113015bcd466cf492307e487719495ab264f9ba02afbfa0",
+        "bytes": 496
+      },
+      "schedule": {
+        "sha256": "6fb61aab7d46b6aac667e3a2de44d6716bf914b8d5f23f1b92b1a61eafd471cc",
+        "bytes": 584
+      },
+      "clockEvidence": {
+        "sha256": "af9477c001c74740cba606f87dfebc87b76b76f1576044708622d709ee65ac14",
+        "bytes": 176
+      },
+      "report": {
+        "sha256": "c876dda9c22fd8ff82bbeff5220754216ca40f9ced2121fc34e7e9b3a0ed62ef",
+        "bytes": 26660
+      }
+    }
+  },
+  "totals": {
+    "clear": 1,
+    "review": 1,
+    "insufficient": 0
+  }
+}

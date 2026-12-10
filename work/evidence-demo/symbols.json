@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "id": 9,
+      "name": "boundary-training-controller",
+      "ranges": [
+        {
+          "start": 0,
+          "span": 4,
+          "cue": "request"
+        },
+        {
+          "start": 4,
+          "span": 4,
+          "cue": "picture"
+        },
+        {
+          "start": 8,
+          "span": 4,
+          "cue": "assist"
+        },
+        {
+          "start": 12,
+          "span": 4,
+          "cue": "stop"
+        }
+      ]
+    }
+  ]
+}

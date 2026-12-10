@@ -2,7 +2,11 @@ import { AddressSpace } from './symbols.js';
 import { partitionEpochs } from './epochs.js';
 import { calibrateRun } from './clock.js';
 
-function normalizeEpoch(epoch, images) {
+function nominalMidpoint(range) {
+  return Math.round((range.loMs + range.hiMs) / 2);
+}
+
+function normalizeEpoch(epoch, images, timingPlan = null) {
   const issues = [];
   const events = [];
   const coverage = [];
@@ -12,6 +16,7 @@ function normalizeEpoch(epoch, images) {
     const clock = calibrateRun(run.rows);
     issues.push(...clock.issues);
     const identity = { device: epoch.device, epoch: epoch.id, bootOffset: epoch.offset, run: runIndex };
+    const runKey = `${epoch.device}/${epoch.id}/${runIndex}`;
     if (!epoch.conflicted) {
       for (const span of clock.coverage) coverage.push({ ...identity, ...span });
     }
@@ -24,11 +29,27 @@ function normalizeEpoch(epoch, images) {
       }
       if (row.kind !== 'sample') continue;
       const symbol = addressSpace.lookup(row.pc);
-      const wallMs = epoch.conflicted ? null : clock.wallAt(row.elapsed);
+      const planInfo = timingPlan?.byOffset?.get(row.offset) ?? null;
+      let wallMs = epoch.conflicted ? null : clock.wallAt(row.elapsed);
+      let wallBasis = wallMs === null ? null : 'exact-anchors';
+      // 终端校时证据只能给出区间时，用区间中点作为既有流程的名义时间，
+      // 确定性的归属/准时结论由 screening/attribution 按区间重新裁决。
+      if (wallMs === null && planInfo?.status === 'ok' && planInfo.loMs !== null) {
+        wallMs = nominalMidpoint(planInfo);
+        wallBasis = 'terminal-evidence';
+      }
       const clockOffsets = wallMs === null ? [] : clock.witnessAt(row.elapsed);
       const event = { ...identity, seq: row.seq, offset: row.offset, tick: row.tick,
-        elapsed: row.elapsed, wallMs, clockOffsets, pc: row.pc, value: row.value, symbol };
-      if (wallMs === null) {
+        elapsed: row.elapsed, wallMs, wallBasis, clockOffsets, pc: row.pc, value: row.value, symbol };
+      if (planInfo) {
+        event.timingStatus = planInfo.status;
+        if (planInfo.status === 'ok' && planInfo.loMs !== null) {
+          event.timeRange = { loMs: planInfo.loMs, hiMs: planInfo.hiMs };
+        }
+        const runTiming = timingPlan.runs.get(runKey);
+        event.evidenceOffsets = runTiming?.anchorOffsets ?? [];
+      }
+      if (wallMs === null && (!planInfo || planInfo.status !== 'contradictory')) {
         issues.push({ code: 'time-unresolved', device: row.device, seq: row.seq, offset: row.offset });
       }
       if (symbol.status !== 'resolved') {
@@ -44,13 +65,13 @@ function eventOrder(a, b) {
   return (a.wallMs ?? Infinity) - (b.wallMs ?? Infinity) || a.offset - b.offset;
 }
 
-export function reconstruct(decoded, images) {
+export function reconstruct(decoded, images, timingPlan = null) {
   const parts = partitionEpochs(decoded.records);
   const issues = [...parts.issues];
   const events = [];
   const coverage = [];
   for (const epoch of parts.epochs) {
-    const normalized = normalizeEpoch(epoch, images);
+    const normalized = normalizeEpoch(epoch, images, timingPlan);
     for (const issue of normalized.issues) issues.push(issue);
     for (const event of normalized.events) events.push(event);
     for (const span of normalized.coverage) coverage.push(span);

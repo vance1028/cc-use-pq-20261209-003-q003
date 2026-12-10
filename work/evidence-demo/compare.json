@@ -1,0 +1,113 @@
+{
+  "before": "30dd3bde82168e4fff36f20fe251717999280b200195d31457b2f6cbe268fbdf",
+  "after": "28208b67195e47d462092f809706cb0d68564137f7453f37053be08c582f8a36",
+  "screenings": [
+    {
+      "id": "boundary-evening",
+      "status": "stable",
+      "before": {
+        "disposition": "clear",
+        "coverage": "complete",
+        "stop": "observed",
+        "request": "observed",
+        "timing": "unique"
+      },
+      "after": {
+        "disposition": "clear",
+        "coverage": "complete",
+        "stop": "observed",
+        "request": "observed",
+        "timing": "unique"
+      },
+      "milestones": [],
+      "interruptions": null,
+      "timing": {
+        "before": "unique",
+        "after": "unique",
+        "beforeBoundaries": [
+          {
+            "boundaryMs": 1800000002000,
+            "previous": "boundary-matinee",
+            "next": "boundary-evening",
+            "resolution": "both-possible"
+          }
+        ],
+        "afterBoundaries": [
+          {
+            "boundaryMs": 1800000002000,
+            "previous": "boundary-matinee",
+            "next": "boundary-evening",
+            "resolution": "unique"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boundary-matinee",
+      "status": "inconclusive",
+      "before": {
+        "disposition": "insufficient",
+        "coverage": "complete",
+        "stop": "undetermined",
+        "request": "observed",
+        "timing": "ambiguous"
+      },
+      "after": {
+        "disposition": "review",
+        "coverage": "complete",
+        "stop": "observed",
+        "request": "observed",
+        "timing": "unique"
+      },
+      "milestones": [
+        {
+          "marker": "assist",
+          "before": "undetermined",
+          "after": "late",
+          "beforeDelayMs": null,
+          "afterDelayMs": 5,
+          "beforeOffsets": [
+            200
+          ],
+          "afterOffsets": [
+            200
+          ]
+        }
+      ],
+      "interruptions": null,
+      "timing": {
+        "before": "ambiguous",
+        "after": "unique",
+        "beforeBoundaries": [
+          {
+            "boundaryMs": 1800000002000,
+            "previous": "boundary-matinee",
+            "next": "boundary-evening",
+            "resolution": "both-possible"
+          }
+        ],
+        "afterBoundaries": [
+          {
+            "boundaryMs": 1800000002000,
+            "previous": "boundary-matinee",
+            "next": "boundary-evening",
+            "resolution": "unique"
+          }
+        ]
+      }
+    }
+  ],
+  "totals": {
+    "changed": 0,
+    "stable": 1,
+    "inconclusive": 1,
+    "unmatched": 0
+  },
+  "clockEvidence": {
+    "before": "f57ed0977495a0fc9891c69ce87191118c15e16827ab97cebe604815f2136cbc",
+    "after": "af9477c001c74740cba606f87dfebc87b76b76f1576044708622d709ee65ac14",
+    "changed": true,
+    "beforeAnchors": 1,
+    "afterAnchors": 1
+  }
+}

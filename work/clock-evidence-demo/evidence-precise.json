@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "anchors": [
+    {
+      "id": "terminal-precise-002",
+      "device": 9,
+      "offset": 280,
+      "readMs": 1800000002000,
+      "errorMs": 0
+    }
+  ]
+}

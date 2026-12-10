@@ -55,6 +55,28 @@ function comparable(before, after) {
       [row.request, row.picture, row.assist, row.stop].every(subject => subject.state !== 'undetermined'));
 }
 
+function timingTransition(left, right) {
+  const before = left.timing?.resolution ?? 'exact';
+  const after = right.timing?.resolution ?? 'exact';
+  if (before === after &&
+      JSON.stringify(left.timing?.boundaries ?? []) === JSON.stringify(right.timing?.boundaries ?? [])) {
+    return null;
+  }
+  return {
+    before, after,
+    beforeBoundaries: (left.timing?.boundaries ?? []).map(boundary => ({
+      boundaryMs: boundary.boundaryMs,
+      previous: boundary.previousScreening, next: boundary.nextScreening,
+      resolution: boundary.resolution
+    })),
+    afterBoundaries: (right.timing?.boundaries ?? []).map(boundary => ({
+      boundaryMs: boundary.boundaryMs,
+      previous: boundary.previousScreening, next: boundary.nextScreening,
+      resolution: boundary.resolution
+    }))
+  };
+}
+
 export function compareReports(before, after) {
   const previous = byId(before.screenings);
   const current = byId(after.screenings);
@@ -71,6 +93,7 @@ export function compareReports(before, after) {
     }
     const milestones = markers(left, right);
     const signal = interruptionDifference(left, right);
+    const timing = timingTransition(left, right);
     let status;
     if (!comparable(left, right)) {
       status = 'inconclusive';
@@ -80,11 +103,24 @@ export function compareReports(before, after) {
     }
     screenings.push({
       id, status,
-      before: { disposition: left.disposition, coverage: left.coverage, stop: left.stop.state, request: left.request.state },
-      after: { disposition: right.disposition, coverage: right.coverage, stop: right.stop.state, request: right.request.state },
-      milestones, interruptions: signal
+      before: { disposition: left.disposition, coverage: left.coverage, stop: left.stop.state, request: left.request.state,
+        timing: left.timing?.resolution ?? 'exact' },
+      after: { disposition: right.disposition, coverage: right.coverage, stop: right.stop.state, request: right.request.state,
+        timing: right.timing?.resolution ?? 'exact' },
+      milestones, interruptions: signal, timing
     });
     totals[status]++;
   }
-  return { screenings, totals };
+  const evidenceBefore = before.clockEvidence?.digest ?? null;
+  const evidenceAfter = after.clockEvidence?.digest ?? null;
+  return {
+    screenings, totals,
+    clockEvidence: {
+      before: evidenceBefore,
+      after: evidenceAfter,
+      changed: evidenceBefore !== evidenceAfter,
+      beforeAnchors: before.clockEvidence?.summary?.anchors ?? 0,
+      afterAnchors: after.clockEvidence?.summary?.anchors ?? 0
+    }
+  };
 }

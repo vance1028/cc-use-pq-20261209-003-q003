@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "screenings": [
+    {
+      "id": "boundary-matinee",
+      "venue": "Boundary Training Hall",
+      "device": 9,
+      "opensMs": 1800000001000,
+      "closesMs": 1800000002000,
+      "pictureDueMs": 1800000001150,
+      "assistDueMs": 1800000001990,
+      "assistRequired": true
+    },
+    {
+      "id": "boundary-evening",
+      "venue": "Boundary Training Hall",
+      "device": 9,
+      "opensMs": 1800000002000,
+      "closesMs": 1800000003000,
+      "pictureDueMs": 1800000002150,
+      "assistDueMs": 1800000002990,
+      "assistRequired": true
+    }
+  ]
+}
